@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Noise Lab · Misheard India</title>
+  <meta name="description" content="Controlled simulated-traffic experiment testing whether street noise changes the inferred auto pickup gate.">
+  <link rel="stylesheet" href="/lab/lab.css">
+  <script type="module" src="/lab/lab.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="#f55229"/>
+          <path d="M8 20v5m7-11v16m7-22v28m7-22v16m7-11v5" stroke="white" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        Misheard India
+      </a>
+      <nav aria-label="Primary">
+        <a href="/">← All challenges</a>
+        <a href="/pickup/">Pickup challenge</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div class="eyebrow"><span class="bars" aria-hidden="true">▂▅▇▃▆▂</span> Noise Lab <span class="bars" aria-hidden="true">▂▆▃▇▅▂</span></div>
+      <h1>Does street noise send the auto to the <em>wrong gate?</em></h1>
+      <p>Listen to the same synthetic Hinglish pickup recording cleanly and under two levels of simulated traffic, then check whether Sarvam AI keeps the destination right.</p>
+      <div class="facts">
+        <span class="chip">Gate 2 rejected</span>
+        <span class="chip">Gate 4 requested</span>
+        <span class="chip chip-sim">Simulated traffic · 16 kHz mono</span>
+      </div>
+    </section>
+
+    <section class="sheet" aria-label="Controlled traffic noise experiment">
+      <div id="summaryBanner" class="outcome-banner" data-tone="idle" role="status" aria-live="polite">
+        <div class="outcome-copy">
+          <div class="outcome-kicker" id="summaryKicker">Controlled experiment</div>
+          <h2 class="outcome-headline" id="summaryHeadline">Loading local audio previews…</h2>
+          <p class="outcome-detail" id="summaryDetail">Mixing happens locally in your browser. No API calls are made on page load.</p>
+        </div>
+        <div class="evaluated-count" id="evaluatedBadge">0 / 3 evaluated</div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-primary">
+          <button id="runBtn" class="btn btn-orange" type="button" disabled>Run 3-condition test</button>
+          <button id="cancelBtn" class="btn btn-outline" type="button" hidden>Cancel run</button>
+          <button id="checkBtn" class="btn btn-text" type="button">Check live availability</button>
+        </div>
+        <div class="controls-secondary">
+          <button id="exportBtn" class="btn btn-dark btn-sm" type="button" disabled>Export JSON</button>
+          <button id="resetBtn" class="btn btn-outline btn-sm" type="button" disabled>Reset</button>
+        </div>
+      </div>
+
+      <div id="statusStrip" class="status-strip" data-state="unchecked" aria-live="polite">
+        <div>
+          <strong id="liveLabel">Live status not checked yet</strong>
+          <span id="statusText"> · Audio previews stay local until you click Run.</span>
+          <div id="progressBar" class="progress-bar" hidden>
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+      <div id="rows" class="rows"></div>
+    </section>
+
+    <details id="referenceBox" class="reference-box" hidden>
+      <summary>Saved clean reference from /pickup.json (past run — not a live result)</summary>
+      <p>This saved output is from an earlier run on the clean clip and is not counted in your experiment above.</p>
+      <p class="transcript-text" lang="hi" id="refTranscript"></p>
+      <dl class="meta-grid" id="refMeta"></dl>
+    </details>
+
+    <div class="notes">
+      <p><strong>How mixing works:</strong> Each noisy variant uses the exact first 6 seconds (offset 0) of the synthetic traffic file <code>/traffic.wav</code>, scaled relative to the full RMS of <code>/pickup.wav</code> (including silence), and peak-limited at 0.98 before playback and analysis. Each row plays the exact waveform it submits.</p>
+      <p><strong>Privacy &amp; cost:</strong> Audio stays in your browser unless you click Run or Retry. A full run sends up to 3 sequential requests to <code>/api/listen</code> (up to 3 transcription calls and 3 chat calls; server limit 12 clips/minute). Cancelling stops scheduling remaining clips; an already sent request may still use credits.</p>
+      <p><strong>Scope:</strong> One synthetic Hinglish clip with simulated traffic. Do not infer anything about a city, accent, or real-world street acoustics from this sample.</p>
+    </div>
+
+    <footer>
+      <span>Misheard India · Noise Lab (Lahari)</span>
+      <a href="/">Back to listening challenges ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
