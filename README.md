@@ -2,7 +2,17 @@
 
 [Play the live challenge on Vercel](https://misheard-india.vercel.app)
 
-Could a transcription error send your auto to the wrong gate? Listen to a pickup message in one of ten Indian languages, pick a gate and compare your decision with Sarvam 105B and Gemma 4. Inspect the transcript to see whether a wording change affected the pickup.
+Can you hear the difference between ₹15,000 and ₹50,000? What happens when a platform changes halfway through an announcement? Compare what you hear with two AI models, or record your own message.
+
+## Try the demo
+
+- **Everyday challenges.** Nine short scenarios cover payments, rail travel, food orders, appointments, deliveries, phone digits, shopping, school and work. Each has one language and a verified answer key. The separate [auto pickup game](https://misheard-india.vercel.app/pickup/) offers ten more clips in ten languages.
+- **Test your voice.** Choose a language and speak about any topic for up to 12 seconds, or preview a sample. After you choose Test with Sarvam, Saaras transcribes the recording. 105B and Gemma 4 independently paraphrase it. Prism classifies the topic and estimates whether the interpretations agree. Bulbul reads back 105B’s interpretation in the selected language. Compare against your intent and mark it accurate, partly right or wrong.
+- **Model Arena.** Listen, vote on the two anonymous readings or choose a tie, then reveal their names. Their order is randomized.
+- **Translation Drift.** Compare the transcript, Sarvam Translate's English translation and the translation back. In the Telugu rail example, check whether the train has arrived yet.
+- **Insights.** The current browser tab remembers the latest answer and vote per scenario and counts voice ratings. Audio and transcripts never enter session storage. Pickup scores stay separate.
+
+The scripted challenges and experiments replay synthetic audio and saved model responses. Each is an individual example, not a benchmark. Both readers can agree on a bad transcript. The app never carries out spoken requests.
 
 ## Run locally
 
@@ -16,9 +26,13 @@ python3 -m venv .venv
 
 On Windows use `.venv\Scripts\python.exe` for both Python commands after creating the environment. Open [the local app](http://127.0.0.1:8079). Set the PORT environment variable to change the port.
 
-All ten rounds use synthetic audio and saved responses from actual Sarvam runs. No key is needed for playback. For live runs, set `SARVAM_API_KEY` in your shell or a local `.env` file before starting the server. Never commit credentials. Each live challenge uses one Saaras v4 codemix request. A nonempty transcript also uses one 105B Conversations request, one Gemma 4 request and one Prism request. These calls use your credits.
+No key is needed for playback. For live runs, set `SARVAM_API_KEY` in your shell or a local `.env` file before starting the server. Never commit credentials. Each live pickup challenge uses one Saaras v4 codemix request. A nonempty transcript also uses one 105B Conversations request, one Gemma 4 request and one Prism request. These calls use your credits.
 
-## What the result means
+The free speech endpoint `POST /api/voice` accepts the same mono 16 kHz WAV format and language header as the pickup API. It uses the four services above plus a Bulbul request for spoken playback. If a reader, Prism or playback fails, available results remain visible. Use only your own speech, avoid personal information, and keep the 12-second limit in mind. Preview stays local. The server processes recordings in memory and passes data to Sarvam for inference.
+
+The new examples live in [scenarios.py](scenarios.py). Run `.venv/bin/python build_scenarios.py` to prepare missing or changed cases with paid API calls. The script saves each WAV and its two picks, blind readings and round-trip translations in `public/scenes/`. Review any changes before committing.
+
+## Auto pickup results
 
 The driver must distinguish the rejected gate from the requested pickup. The readers receive the transcript without your pick, the answer key or each other’s predictions. The browser compares the inferred gate against the answer key after the model responds. A missing or unparseable model choice is shown as unsure. Each result describes a single scripted clip. The examples cannot establish accuracy across accents, languages or cities.
 
@@ -47,6 +61,6 @@ Run `.venv/bin/python -m unittest discover -s tests` for offline tests. To creat
 
 ## Deployment
 
-The production app serves `public/` and runs `api/status.py` and `api/listen.py` as Python functions on Vercel. Keep the local development server on loopback. Store `SARVAM_API_KEY` only in the Vercel production environment as a sensitive secret. Local credentials and private source recordings are excluded via `.vercelignore`.
+The production app serves `public/` and runs `api/status.py`, `api/voice.py` and `api/listen.py` as Python functions on Vercel. Keep the local development server on loopback. Store `SARVAM_API_KEY` only in the Vercel production environment as a sensitive secret. Local credentials and private source recordings are excluded via `.vercelignore`.
 
 Run `vercel deploy --prod` from the linked checkout to publish updates. Smoke-test a saved clip and a live rerun without signing in. The server limits analysis to 12 clips per minute per warm instance. This is not an account-wide spending cap. Public live requests consume the configured Sarvam credits.

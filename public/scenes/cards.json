@@ -1,0 +1,281 @@
+[
+  {
+    "id": "payments",
+    "title": "Payments",
+    "code": "hi-IN",
+    "question": "How much should be sent?",
+    "options": [
+      "₹50,000",
+      "₹15,000"
+    ],
+    "answer": 1,
+    "script": "सुनो, पचास हज़ार नहीं, सिर्फ़ पंद्रह हज़ार रुपये भेजना।",
+    "meaning": "Send only fifteen thousand rupees, not fifty thousand.",
+    "impact": "A wrong transfer would be off by ₹35,000.",
+    "voice": [
+      "ritu_hi_conversation",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "सुनो, 50,000 नहीं, सिर्फ़ 15,000 रुपये भेजना।",
+    "picks": [
+      1,
+      1
+    ],
+    "drift": {
+      "english": "Listen, don't send 50,000 rupees. Just send 15,000 rupees.",
+      "back": "सुनो, 50,000 रुपये मत भेजो। बस 15,000 रुपये भेजो।"
+    },
+    "readings": [
+      "Send only 15,000 rupees, not 50,000.",
+      "The speaker requested to send only 15,000 rupees instead of 50,000."
+    ]
+  },
+  {
+    "id": "rail",
+    "title": "Rail travel",
+    "code": "te-IN",
+    "question": "Which platform should you go to?",
+    "options": [
+      "Platform 8",
+      "Platform 3"
+    ],
+    "answer": 0,
+    "script": "ప్రయాణికులకు గమనిక. మూడో ప్లాట్‌ఫారమ్‌కి రావాల్సిన రైలు ఇప్పుడు ఎనిమిదో ప్లాట్‌ఫారమ్‌కి వస్తుంది.",
+    "meaning": "The train due on platform 3 will now arrive on platform 8.",
+    "impact": "The old platform number could send someone to the wrong train.",
+    "voice": [
+      "kavitha_te_conversation",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "ప్రయాణికులకు గమనిక, 3వ platform-కి రావాల్సిన రైలు ఇప్పుడు 8వ platform-కి వస్తుంది.",
+    "picks": [
+      0,
+      0
+    ],
+    "drift": {
+      "english": "Attention passengers, the 3rd platform train has left and is now at the 8th platform.",
+      "back": "శ్రద్ధగల ప్రయాణీకులారా, 3వ ప్లాట్‌ఫారమ్ రైలు బయలుదేరింది మరియు ఇప్పుడు 8వ ప్లాట్‌ఫారమ్‌లో ఉంది."
+    },
+    "readings": [
+      "The train scheduled for the 3rd platform has been moved to the 8th platform for the passengers.",
+      "Passengers are notified that the train scheduled for platform 3 will now arrive on platform 8."
+    ]
+  },
+  {
+    "id": "food",
+    "title": "Food orders",
+    "code": "ta-IN",
+    "question": "What should go with the dosa?",
+    "options": [
+      "Chutney only",
+      "Sambar only"
+    ],
+    "answer": 0,
+    "script": "தோசைக்கு சாம்பார் வேண்டாம். தேங்காய் சட்னி மட்டும் கொடுங்க.",
+    "meaning": "Please skip the sambar. Just coconut chutney with the dosa.",
+    "impact": "Missing the word for “only” changes the order.",
+    "voice": [
+      "vijay_ta_narration",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "தோசைக்கு சாம்பார் வேண்டாம். தேங்காய் சட்னி மட்டும் கொடுங்க.",
+    "picks": [
+      0,
+      0
+    ],
+    "drift": {
+      "english": "I don't want sambar with dosa. Just give me coconut chutney.",
+      "back": "எனக்கு தோசையுடன் சாம்பார் வேண்டாம். தேங்காய் சட்னி மட்டும் கொடுங்கள்."
+    },
+    "readings": [
+      "Do not give sambar for dosa, only give coconut chutney.",
+      "The speaker requested coconut chutney only and no sambar for the dosa."
+    ]
+  },
+  {
+    "id": "schedule",
+    "title": "Appointments",
+    "code": "mr-IN",
+    "question": "When is the appointment?",
+    "options": [
+      "This Friday",
+      "Next Friday"
+    ],
+    "answer": 1,
+    "script": "या शुक्रवारी मला जमणार नाही. पुढच्या शुक्रवारी दुपारी तीनची वेळ ठेवा.",
+    "meaning": "I can’t make this Friday. Book three in the afternoon next Friday.",
+    "impact": "A single word can shift the appointment by a week.",
+    "voice": [
+      "ishita_mr_conversational",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "या शुक्रवारी मला जमणार नाही. पुढच्या शुक्रवारी दुपारी 3:00 ची वेळ ठेवा.",
+    "picks": [
+      1,
+      1
+    ],
+    "drift": {
+      "english": "I won't be able to make it this Friday. Please keep the time for next Friday at 3:00 PM.",
+      "back": "मी या शुक्रवारी येऊ शकणार नाही. कृपया पुढच्या शुक्रवारची वेळ दुपारी 3:00 वाजता ठेवा."
+    },
+    "readings": [
+      "The user cannot make it this Friday and requests a 3:00 PM appointment for next Friday.",
+      "The speaker cannot make it this Friday and requests to schedule the time for next Friday at 3:00 PM."
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Deliveries",
+    "code": "bn-IN",
+    "question": "Where does the parcel go?",
+    "options": [
+      "B · 302",
+      "D · 302"
+    ],
+    "answer": 0,
+    "script": "পার্সেলটা বি ব্লকের তিনশো দুই নম্বর ফ্ল্যাটে দিয়ে যাবেন। ডি ব্লকে নয়।",
+    "meaning": "Deliver to flat 302 in block B, not block D.",
+    "impact": "The flat number is right in both choices. The block matters.",
+    "voice": [
+      "arnab_bn_conversation",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "Parcel-টা B block-এর 302 নম্বর flat-এ দিয়ে যাবেন, D block-এ নয়।",
+    "picks": [
+      0,
+      0
+    ],
+    "drift": {
+      "english": "You will deliver the parcel to flat no. 302 of B Block, not D Block.",
+      "back": "আপনাকে বি ব্লকের 302 নম্বর ফ্ল্যাটে পার্সেলটি পৌঁছে দিতে হবে, ডি ব্লকে নয়।"
+    },
+    "readings": [
+      "The parcel should be delivered to flat 302 in block B, not block D.",
+      "Deliver the parcel to flat 302 of B block, not D block."
+    ]
+  },
+  {
+    "id": "phone",
+    "title": "Phone numbers",
+    "code": "gu-IN",
+    "question": "What are the last four digits?",
+    "options": [
+      "5609",
+      "5069"
+    ],
+    "answer": 1,
+    "script": "મારા નંબરના છેલ્લા ચાર અંક છે ફાઇવ, ઝીરો, છ અને નવ.",
+    "meaning": "The last four digits are five, zero, six and nine.",
+    "impact": "Swapping two digits can connect you to someone else.",
+    "voice": [
+      "pooja_gu_conversational",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "મારા number-ના છેલ્લા 4 અંક છે 506 અને 9.",
+    "picks": [
+      1,
+      1
+    ],
+    "drift": {
+      "english": "The last 4 digits of my number are 506 and 9.",
+      "back": "મારા નંબરના છેલ્લા 4 અંકો 506 અને 9 છે."
+    },
+    "readings": [
+      "The last four digits of his number are 5, 0, 6, and 9.",
+      "The last 4 digits of my number are 506 and 9."
+    ]
+  },
+  {
+    "id": "shopping",
+    "title": "Shopping",
+    "code": "kn-IN",
+    "question": "How much ginger is needed?",
+    "options": [
+      "2 kg",
+      "200 g"
+    ],
+    "answer": 1,
+    "script": "ಶುಂಠಿ ಎರಡು ಕಿಲೋ ಬೇಡ, ಇನ್ನೂರು ಗ್ರಾಂ ಕೊಡಿ ಸಾಕು.",
+    "meaning": "I don’t want two kilos of ginger. Two hundred grams is enough.",
+    "impact": "The larger quantity is ten times the requested weight.",
+    "voice": [
+      "chetan_kn_conversation",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "ಶುಂಠಿ 2 kg ಬೇಡ, 200 g ಕೊಡಿ ಸಾಕು.",
+    "picks": [
+      1,
+      1
+    ],
+    "drift": {
+      "english": "I don't need 2 kg of ginger; 200 grams is enough.",
+      "back": "ನನಗೆ 2 ಕೆಜಿ ಶುಂಠಿ ಬೇಡ; 200 ಗ್ರಾಂ ಸಾಕು."
+    },
+    "readings": [
+      "Instead of 2 kg of ginger, give only 200 g.",
+      "The speaker wants 200g of ginger instead of 2kg."
+    ]
+  },
+  {
+    "id": "class",
+    "title": "Classroom",
+    "code": "ml-IN",
+    "question": "Who can submit on Tuesday?",
+    "options": [
+      "Group B only",
+      "Everyone"
+    ],
+    "answer": 0,
+    "script": "എല്ലാവരും തിങ്കളാഴ്ച അസൈൻമെന്റ് നൽകണം. ബി ഗ്രൂപ്പിന് മാത്രം ചൊവ്വാഴ്ച നൽകിയാൽ മതി.",
+    "meaning": "Everyone submits on Monday. Only group B can hand it in on Tuesday.",
+    "impact": "Missing an exception could make the whole class late.",
+    "voice": [
+      "priya",
+      "bulbul:v3"
+    ],
+    "transcript": "എല്ലാവരും തിങ്കളാഴ്ച assignment നൽകണം. B group-ന് മാത്രം ചൊവ്വാഴ്ച നൽകിയാൽ മതി.",
+    "picks": [
+      0,
+      0
+    ],
+    "drift": {
+      "english": "Everyone has to submit the assignment by Monday. Only group B has it by Tuesday.",
+      "back": "എല്ലാവരും തിങ്കളാഴ്ചയോടെ അസൈൻമെന്റ് സമർപ്പിക്കണം. ഗ്രൂപ്പ് B-ക്ക് ചൊവ്വാഴ്ചയോടെ അത് ലഭിക്കും."
+    },
+    "readings": [
+      "Everyone must submit the assignment on Monday, but only the B group is allowed to submit it on Tuesday.",
+      "Everyone must submit the assignment on Monday, except for B group who can submit it on Tuesday."
+    ]
+  },
+  {
+    "id": "work",
+    "title": "Workplace",
+    "code": "pa-IN",
+    "question": "What should happen to the meeting?",
+    "options": [
+      "Cancel it",
+      "Move it to 4 pm"
+    ],
+    "answer": 1,
+    "script": "ਮੀਟਿੰਗ ਕੈਂਸਲ ਨਾ ਕਰਨਾ। ਬੱਸ ਦੁਪਹਿਰ ਦੋ ਵਜੇ ਦੀ ਥਾਂ ਸ਼ਾਮ ਚਾਰ ਵਜੇ ਕਰ ਦਿਓ।",
+    "meaning": "Don’t cancel the meeting. Just move it from 2 pm to 4 pm.",
+    "impact": "A reschedule and a cancellation send very different messages.",
+    "voice": [
+      "anand_pa_conversation",
+      "bulbul:v4-flash"
+    ],
+    "transcript": "Meeting cancel ਨਾ ਕਰਨਾ, ਬਸ ਦੁਪਹਿਰ 2 ਵਜੇ ਦੀ ਥਾਂ ਸ਼ਾਮ 4 ਵਜੇ ਕਰ ਦਿਓ।",
+    "picks": [
+      1,
+      1
+    ],
+    "drift": {
+      "english": "Don't cancel the meeting; just reschedule it from 2 PM to 4 PM.",
+      "back": "ਮੀਟਿੰਗ ਰੱਦ ਨਾ ਕਰੋ; ਬਸ ਇਸਨੂੰ ਦੁਪਹਿਰ 2 ਵਜੇ ਤੋਂ 4 ਵਜੇ ਤੱਕ ਮੁੜ-ਨਿਰਧਾਰਤ ਕਰੋ।"
+    },
+    "readings": [
+      "Do not cancel the meeting, just move it from 2 PM to 4 PM in the evening.",
+      "Do not cancel the meeting, just change the time from 2 PM to 4 PM."
+    ]
+  }
+]

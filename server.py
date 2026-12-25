@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200, path.read_bytes(), mimetypes.guess_type(path)[0] or "application/octet-stream")
 
     def do_POST(self):
-        if self.path != "/api/listen":
+        if self.path not in ("/api/listen", "/api/voice"):
             return self.send(404, {"error": "Not found"})
         if self.headers.get_content_type() != "audio/wav" or self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin":
             return self.send(415, {"error": "Use same-origin WAV audio."})
@@ -71,7 +71,11 @@ class Handler(BaseHTTPRequestHandler):
         if not allow_request():
             return self.send(429, {"error": "Too many clips. Try again in one minute."})
         try:
-            result = listen(data, language, with_review=self.headers.get("X-Pickup-Review") == "1")
+            if self.path == "/api/voice":
+                from speech import analyze_voice
+                result = analyze_voice(data, language)
+            else:
+                result = listen(data, language, with_review=self.headers.get("X-Pickup-Review") == "1")
         except Exception:
             return self.send(502, {"error": "Sarvam could not process this clip. Please try again."})
         self.send(200, result)

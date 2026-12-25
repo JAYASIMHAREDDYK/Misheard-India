@@ -1,124 +1,97 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Misheard India · The listening challenge</title>
-  <link rel="stylesheet" href="/style.css">
-  <script type="module" src="/challenge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misheard India · Human vs AI</title>
+<meta name="description" content="Listen to everyday Indian speech, challenge two AI models, or record your own voice across ten languages.">
+<link rel="stylesheet" href="/home.css">
+<script type="module" src="/home.js"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">
-      <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#fa562a"/><path d="M8 20v5m7-11v16m7-22v28m7-22v16m7-11v5" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>
-      Misheard India
-    </a>
-    <nav>
-      <a href="/lab/" hidden id="lab">Noise Lab ↗</a>
-      <button class="text" id="help">How it works</button>
-      <button class="dark" id="recordOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>Try your voice</button>
-    </nav>
-  </header>
-  <main>
-    <div class="intro">
-      <div class="label accent"><i></i> HUMAN VS AI <i></i></div>
-      <h1>Did AI hear <em>what you heard?</em></h1>
-      <p>Listen to a passenger’s directions. Pick the gate, then compare with Sarvam AI.</p>
+<header><div class="wrap bar">
+  <a class="brand" href="/"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#f55229"/><path d="M8 20v5m7-11v16m7-22v28m7-22v16m7-11v5" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>Misheard India</a>
+  <nav><a href="#challenges">Challenges</a><a href="#experiments">Experiments</a><a href="/lab/" id="lab" hidden>Noise Lab</a><button data-open="insights">Insights</button></nav>
+  <button class="btn" data-open="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg>Test your voice</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div><div class="eyebrow"><span class="signal">▂▅▇▃▆▂</span> Human vs AI</div>
+  <h1>How well does<br>AI <em>hear India?</em></h1>
+  <p>One missed word can change a train platform, a payment or a plan. Listen across 10 Indian languages and see what AI gets right.</p>
+  <div class="buttons"><button class="btn orange" id="start"><span>▶</span> Play a challenge</button><button class="btn outline" data-open="studio">Speak freely <span>↗</span></button></div>
+  </div>
+  <img fetchpriority="high" src="/india.webp" width="1536" height="1024" alt="A woman in headphones listening to a bustling Indian street and a passing train">
+</section>
+<section id="challenges">
+  <div class="heading"><h2>Everyday challenges</h2><button class="link" data-open="insights" id="progress">My results ↗</button></div>
+  <div id="grid" class="grid"></div>
+  <p id="error" role="alert"></p>
+</section>
+<section id="experiments">
+  <div class="heading"><h2>Experiments</h2><span class="eyebrow">Beyond the transcript</span></div>
+  <div class="tools">
+    <button data-open="arena"><span class="eyebrow">01 / Compare</span><b>Model Arena ↗</b>Judge two interpretations before seeing which model wrote each one.</button>
+    <button data-open="drift"><span class="eyebrow">02 / Translate</span><b>Translation Drift ↗</b>Trace a message through English and back. Did the meaning survive?</button>
+    <button data-open="insights"><span class="eyebrow">03 / Review</span><b>Misheard Insights ↗</b>See which details you and the models caught in this session.</button>
+  </div>
+</section>
+<footer>Misheard India · Jay &amp; Lahari <a href="https://github.com/JAYASIMHAREDDYK/Misheard-India">View on GitHub ↗</a></footer>
+</main>
+<dialog id="round" aria-labelledby="question">
+  <button class="close" aria-label="Close">×</button>
+  <div class="eyebrow" id="sceneName"></div>
+  <h2 id="question"></h2>
+  <audio controls id="clip" aria-label="Listen to this challenge"></audio>
+  <div class="options" id="options"></div>
+  <button class="btn fill" id="reveal" disabled>Compare answers →</button>
+  <div id="result" hidden>
+    <h3 id="outcome" role="status"></h3>
+    <div id="scores"></div>
+    <p id="impact"></p>
+    <details><summary>What did Saaras hear?</summary><div id="words"></div></details>
+    <div class="buttons"><button class="link" id="retry">Retry</button><button class="btn" id="next">Next challenge →</button></div>
+  </div>
+  <small>Bulbul sample · Saved Sarvam results</small>
+</dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <button class="close" aria-label="Close">×</button>
+  <div class="eyebrow">Free speech test</div>
+  <h2 id="studioTitle">Say it your way</h2>
+  <p>Tell a story, change a plan or mix in some English. Use your own voice and leave out private details.</p>
+  <label for="language">Spoken language</label><select id="language"></select>
+  <div class="buttons"><button id="record" class="btn orange">● Record up to 12s</button><button id="sample" class="link">Use a sample</button></div>
+  <div id="preview" hidden>
+    <audio id="source" controls aria-label="Recording preview"></audio>
+    <button class="btn fill" id="send">Test with Sarvam →</button>
+  </div>
+  <small>Preview stays in your browser. Testing sends audio and interpretations to Sarvam. This app doesn’t save your recording.</small>
+  <p id="status" role="status"></p>
+  <div id="response" hidden>
+    <div id="analysis"></div>
+    <div id="readback">
+      <strong>Hear 105B’s interpretation</strong>
+      <audio id="spoken" controls aria-label="Bulbul reading of the interpretation"></audio>
     </div>
-    <section class="ticket">
-      <div class="scene">
-        <img src="/delhi.png" alt="Green and yellow auto rickshaw driving past India Gate at sunset">
-        <div class="location label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg> New Delhi</div>
-      </div>
-      <div class="panel">
-        <div class="row meta label"><span id="source">Auto pickup</span><select aria-label="Challenge language" id="language" disabled></select></div>
-        <h2 id="question">Which gate would you go to?</h2>
-        <div class="player">
-          <button id="play" aria-label="Play passenger audio" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="shape" d="M6 3L21 12L6 21Z"/></svg></button>
-          <canvas id="wave" aria-hidden="true"></canvas><time>0:06</time>
-        </div>
-        <div id="challenge">
-          <div id="choices" role="group" aria-label="Choose pickup gate">
-            <button data-gate="2">Gate 2</button><button data-gate="4">Gate 4</button><button data-gate="?">Unsure</button>
-          </div>
-          <button id="compare" class="dark wide" disabled>Reveal AI’s pick <span>→</span></button>
-        </div>
-        <div id="outcome" hidden>
-          <div class="scores"></div>
-          <p id="impact" role="status"></p>
-          <section class="verdict" id="verdict" aria-live="polite">
-            <div class="row"><strong id="action"></strong><span id="clarity"></span></div>
-            <p id="reason"></p>
-            <button class="text" id="example">Hear how both readers missed a “don’t” →</button>
-          </section>
-          <details id="details"><summary>See what Sarvam heard</summary>
-            <div id="reference">
-              <small>Passenger script</small><p id="script"></p>
-              <p id="meaning"></p>
-            </div>
-            <small>Saaras transcript</small><p id="transcript"></p>
-            <small id="credit"></small>
-            <p id="explanation"></p>
-          </details>
-          <div class="row actions">
-            <button class="text" id="reset">Retry</button>
-            <button class="text" id="run">Run live ↗</button>
-            <button class="dark" id="next">Next clip →</button>
-          </div>
-        </div>
-        <p role="alert" id="error"></p>
-      </div>
-    </section>
-    <div class="progress">
-      <div id="track" role="group" aria-label="Pick a language"></div>
-      <button id="score" class="text" disabled>0 / 10 played</button>
-    </div>
-    <div class="row note"><span id="caption">Synthetic voice · Saved Sarvam result</span><span><b>Saaras · Sarvam 105B · Bulbul · Token Factory · Prism</b></span></div>
-  </main>
-  <dialog id="report" aria-labelledby="reportTitle">
-    <button class="close" aria-label="Close">×</button>
-    <div class="label accent">Session recap</div>
-    <h2 id="reportTitle">Your pickups</h2>
-    <p id="totals"></p>
-    <table><thead><tr><th>Clip</th><th>You</th><th>105B</th><th>Gemma</th><th>Gate</th></tr></thead><tbody></tbody></table>
-    <p id="reviewStats"></p>
-    <p><small>Latest picks for each synthetic clip. Personal recordings are excluded. These examples don’t measure overall language accuracy.</small></p>
-    <button class="dark wide" id="restart">Play again</button>
-  </dialog>
-  <dialog id="case" aria-labelledby="caseTitle">
-    <button class="close" aria-label="Close">×</button>
-    <div class="label accent">Hindi · Saved experiment</div>
-    <h2 id="caseTitle">What if the call drops?</h2>
-    <p>The passenger says “Don’t come to Gate 2.” The call ends before she names Gate 4. Listen for <b lang="hi">मत आना</b>.</p>
-    <audio id="shortClip" controls preload="metadata" src="/cutoff.wav"></audio>
-    <div id="comparison" role="status"></div>
-    <p class="lesson">Both readers see the same words. Prism scores how clear those words seem. None of them hears the original audio.</p>
-    <button class="dark wide" id="caseDone">Back to my result</button>
-  </dialog>
-  <dialog id="guide" aria-labelledby="how">
-    <button class="close" aria-label="Close">×</button>
-    <div class="label accent">The listening challenge</div>
-    <h2 id="how">How it works</h2>
-    <ol>
-      <li><b>You listen.</b> Choose the pickup gate without seeing a transcript. If you can't tell, choose Unsure.</li>
-      <li><b>AI listens.</b> Saaras converts speech to text. Sarvam 105B and Gemma 4 on Token Factory each pick a gate from that text. Neither sees the answer key or the other pick.</li>
-      <li><b>Compare the destination.</b> Even if a word changes, the driver might still get to the right gate. We suggest asking again if the readers disagree, either is unsure, or Sarvam Prism gives the directions less than 80% clarity. That cutoff is our demo rule. Clarity does not measure accuracy.</li>
-    </ol>
-    <p>Each language has one synthetic clip with a saved model response. Run live sends the clip to Sarvam again. Switch languages in any order. The recap keeps your latest picks until you reload.</p>
-  </dialog>
-  <dialog id="studio" aria-labelledby="recTitle">
-    <button class="close" aria-label="Close">×</button>
-    <div class="label accent">Your own pickup</div>
-    <h2 id="recTitle">Try your voice</h2>
-    <p>Choose a language and your pickup gate. Mention Gate 2 and Gate 4, and tell the driver which one to avoid.</p>
-    <label for="spoken">Language</label><select id="spoken"></select><br>
-    <label for="target">Actual pickup</label>
-    <select id="target"><option value="2">Gate 2</option><option value="4">Gate 4</option></select>
-    <button class="wide dark" id="record">Start recording</button>
-    <p role="status" id="msg"></p>
-    <audio id="preview" controls hidden></audio>
-    <button class="wide dark" id="send" hidden>Send to Sarvam</button>
-    <small>Up to 12 seconds. Record only your own voice. After you send it, Saaras transcribes the audio. Sarvam 105B, Gemma 4 and Prism read the transcript. This app doesn’t save it on the server.</small>
-  </dialog>
+    <h3>Did 105B get your meaning?</h3>
+    <div id="feedback" class="options"></div>
+    <p id="advice" role="status"></p>
+  </div>
+</dialog>
+<dialog id="experiment" aria-labelledby="toolTitle">
+  <button class="close" aria-label="Close">×</button>
+  <div class="eyebrow">Saved experiment</div>
+  <h2 id="toolTitle"></h2>
+  <label for="example">Scenario</label><select id="example"></select>
+  <audio id="original" controls aria-label="Original message"></audio>
+  <div id="experimentBody"></div>
+</dialog>
+<dialog id="insights" aria-labelledby="resultsTitle">
+  <button class="close" aria-label="Close">×</button>
+  <div class="eyebrow">This tab only</div>
+  <h2 id="resultsTitle">Misheard Insights</h2>
+  <div id="insightBody"></div>
+  <button id="resume" class="btn fill">Play a challenge →</button>
+</dialog>
 </body>
 </html>
