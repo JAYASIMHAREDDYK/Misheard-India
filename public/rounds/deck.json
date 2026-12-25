@@ -1,0 +1,61 @@
+[
+  {
+    "code":"hi-IN", "name":"Hindi", "gate":4, "choices":[2,4],
+    "script":"भैया, गेट नंबर दो पे मत आना। मैं गेट नंबर चार पे हूँ।",
+    "meaning":"Don’t come to Gate 2. I’m at Gate 4."
+  },
+  {
+    "code":"te-IN", "name":"Telugu", "gate":2, "choices":[2,4],
+    "script":"అన్నా, నేను రెండో గేటు దగ్గర ఉన్నాను. నాలుగో గేటు దగ్గరికి రావద్దు.",
+    "meaning":"I’m at Gate 2. Don’t come to Gate 4.",
+    "speaker":"kavitha_te_conversation"
+  },
+  {
+    "code":"ta-IN", "name":"Tamil", "gate":5, "choices":[3,5],
+    "script":"அண்ணா, மூணாவது கேட் மூடியிருக்கு. அஞ்சாவது கேட்டுக்கு வாங்க.",
+    "meaning":"Gate 3 is closed. Come to Gate 5.",
+    "speaker":"vijay_ta_narration"
+  },
+  {
+    "code":"mr-IN", "name":"Marathi", "gate":3, "choices":[3,8],
+    "script":"दादा, तीन नंबरच्या गेटवर या. आठ नंबरचं गेट बंद आहे.",
+    "meaning":"Come to Gate 3. Gate 8 is closed.",
+    "speaker":"ishita_mr_conversational"
+  },
+  {
+    "code":"bn-IN", "name":"Bengali", "gate":7, "choices":[1,7],
+    "script":"দাদা, আগে এক নম্বর গেটে ছিলাম। এখন সাত নম্বর গেটে আছি।",
+    "meaning":"I was at Gate 1 earlier. I’m at Gate 7 now.",
+    "speaker":"arnab_bn_conversation"
+  },
+  {
+    "code":"gu-IN", "name":"Gujarati", "gate":6, "choices":[6,9],
+    "script":"ભાઈ, છ નંબરના ગેટ પર આવજો. નવ નંબરના ગેટ પર નહીં.",
+    "meaning":"Come to Gate 6, not Gate 9.",
+    "speaker":"pooja_gu_conversational"
+  },
+  {
+    "code":"kn-IN", "name":"Kannada", "gate":8, "choices":[5,8],
+    "script":"ಅಣ್ಣಾ, ಎಂಟನೇ ಗೇಟ್ ಹತ್ತಿರ ಬನ್ನಿ. ಐದನೇ ಗೇಟ್ ಮುಚ್ಚಿದೆ.",
+    "meaning":"Come to Gate 8. Gate 5 is closed.",
+    "speaker":"chetan_kn_conversation"
+  },
+  {
+    "code":"ml-IN", "name":"Malayalam", "gate":1, "choices":[1,3],
+    "script":"ചേട്ടാ, മൂന്നാമത്തെ ഗേറ്റിൽ വരണ്ട. ഞാൻ ഒന്നാമത്തെ ഗേറ്റിലുണ്ട്.",
+    "meaning":"Don’t come to Gate 3. I’m at Gate 1.",
+    "speaker":"priya", "model":"bulbul:v3"
+  },
+  {
+    "code":"pa-IN", "name":"Punjabi", "gate":4, "choices":[4,6],
+    "script":"ਵੀਰੇ, ਮੈਂ ਚਾਰ ਨੰਬਰ ਗੇਟ ਤੇ ਖੜ੍ਹਾ ਹਾਂ। ਛੇ ਨੰਬਰ ਗੇਟ ਤੇ ਨਾ ਆਇਓ।",
+    "meaning":"I’m standing at Gate 4. Don’t come to Gate 6.",
+    "speaker":"anand_pa_conversation"
+  },
+  {
+    "code":"od-IN", "name":"Odia", "gate":9, "choices":[7,9],
+    "script":"ଭାଇ, ସାତ ନମ୍ବର ଗେଟ୍ ବନ୍ଦ ଅଛି। ନଅ ନମ୍ବର ଗେଟ୍ ପାଖକୁ ଆସନ୍ତୁ।",
+    "meaning":"Gate 7 is closed. Please come to Gate 9.",
+    "speaker":"shubh", "model":"bulbul:v3"
+  }
+]

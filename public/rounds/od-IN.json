@@ -1,0 +1,15 @@
+{
+  "transcript": "ଭାଇ, 7 number gate ବନ୍ଦ ଅଛି, 9 number gate ପାଖକୁ ଆସନ୍ତୁ।",
+  "gate": 9,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "od-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "ଭାଇ, ସାତ ନମ୍ବର ଗେଟ୍ ବନ୍ଦ ଅଛି। ନଅ ନମ୍ବର ଗେଟ୍ ପାଖକୁ ଆସନ୍ତୁ।",
+    "code": "od-IN",
+    "speaker": "shubh",
+    "model": "bulbul:v3"
+  },
+  "sha256": "1ca94b349b20ce437ebd983f63acabfc0fa42a2d1e05ad271c3d89537aa134bb"
+}

@@ -1,0 +1,15 @@
+{
+  "transcript": "दादा, 3 नंबरच्या gate-वर या, 8 नंबरचं gate बंद आहे.",
+  "gate": 3,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "mr-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "दादा, तीन नंबरच्या गेटवर या. आठ नंबरचं गेट बंद आहे.",
+    "code": "mr-IN",
+    "speaker": "ishita_mr_conversational",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "44b1a278d63cc88e0850a1f5ebc1856e266cbab2d9adebc7a900a1c49054b267"
+}

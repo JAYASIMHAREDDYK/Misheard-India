@@ -2,9 +2,17 @@ import { RATE, loadClip, listen, wav, startRecording } from "./audio.js";
 
 const $ = selector => document.querySelector(selector);
 const choices = [...document.querySelectorAll("[data-gate]")];
-const sample = await loadClip("/pickup.wav");
-const saved = await (await fetch("/pickup.json")).json();
-const {live,lab} = await (await fetch("/api/status")).json();
+async function json(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error("Unavailable");
+  return response.json();
+}
+const {live,lab} = await json("/api/status").catch(() => ({live:false,lab:false}));
+const deck = await json("/rounds/deck.json").catch(() => {
+  $("#error").textContent = "Couldn’t load the language list. Reload this page.";
+  return [];
+});
+if (!deck.length) throw Error("No language clips available");
 $("#lab").hidden = !lab;
 
 const player = new Audio();
@@ -55,42 +63,154 @@ function setClip(clip) {
   draw();
 }
 
+const picks = new Map();
+const language = $("#language");
+let current, sample, saved, ownClip = false;
+
+function lockRound(active) {
+  busy = active;
+  for (const el of document.querySelectorAll("#language,#track button,#recordOpen,#next,#run,#reset,#score,#send,#restart"))
+    el.disabled = active;
+  $("#score").disabled = active || !picks.size;
+}
+
+function updateProgress() {
+  for (const button of $("#track").children) {
+    button.setAttribute("aria-current",String(button.value === current.code));
+    button.dataset.played = picks.has(button.value);
+  }
+  $("#score").textContent = picks.size ? `Recap · ${picks.size}/${deck.length}` : `0 / ${deck.length} played`;
+  $("#score").disabled = busy || !picks.size;
+  $("#next").textContent = ownClip ? "Back to game" : picks.size === deck.length ? "See recap →" : "Next clip →";
+}
+
 function reset() {
+  ownClip = false;
   setClip(sample);
-  expected = 4;
+  expected = current.gate;
+  language.value = current.code;
   choice = null;
-  choices.forEach(b => b.setAttribute("aria-pressed","false"));
+  choices.forEach((button, i) => {
+    button.setAttribute("aria-pressed","false");
+    if (i < 2) {
+      button.dataset.gate = current.choices[i];
+      button.textContent = "Gate " + current.choices[i];
+    }
+  });
   $("#compare").disabled = true;
   $("#outcome").hidden = true;
   $("#challenge").hidden = false;
   $("#question").textContent = "Which gate would you go to?";
   $("#source").textContent = "Auto pickup";
-  $("#caption").textContent = "Synthetic voice · Saved Sarvam result";
+  $("#caption").textContent = (current.speaker ? "Bulbul voice" : "Synthetic voice") + " · Saved Sarvam result";
   $("#error").textContent = "";
+  updateProgress();
 }
-reset();
-new ResizeObserver(draw).observe(wave);
+
+async function selectRound(item) {
+  if (busy) return;
+  lockRound(true);
+  player.pause();
+  $("#play").disabled = $("#compare").disabled = true;
+  $("#error").textContent = "";
+  try {
+    const path = item.speaker ? "/rounds/" + item.code : "/pickup";
+    const [clip, result] = await Promise.all([loadClip(path+".wav"), json(path+".json")]);
+    sample = clip;
+    saved = result;
+    current = item;
+    reset();
+  } catch {
+    $("#error").textContent = "Couldn’t load this clip. Pick another language or retry.";
+    if (current) {
+      language.value = ownClip ? savedRecordingLanguage : current.code;
+      $("#play").disabled = false;
+      $("#compare").disabled = !choice;
+    }
+  } finally {
+    lockRound(false);
+  }
+}
+
+for (const item of deck) {
+  for (const menu of [language,$("#spoken")]) menu.add(new Option(item.name,item.code));
+  const button = document.createElement("button");
+  button.value = item.code;
+  button.title = item.name;
+  button.setAttribute("aria-label",item.name);
+  button.textContent = item.code.slice(0,2).toUpperCase();
+  button.onclick = () => selectRound(item);
+  $("#track").append(button);
+}
+let savedRecordingLanguage;
+language.onchange = () => selectRound(deck.find(item => item.code === language.value));
+await selectRound(deck[0]);
+new ResizeObserver(() => {if(samples) draw()}).observe(wave);
 $("#reset").onclick = reset;
 choices.forEach(button => button.onclick = () => {
+  if (busy || !current) return;
   choice = button.dataset.gate;
   choices.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
   $("#compare").disabled = false;
 });
 $("#compare").onclick = () => showResult(saved, false);
 
+function recap() {
+  let human = 0, ai = 0;
+  const body = $("#report tbody");
+  body.replaceChildren();
+  for (const item of deck) {
+    if (!picks.has(item.code)) continue;
+    const result = picks.get(item.code);
+    human += Number(result.human === item.gate);
+    ai += Number(result.ai === item.gate);
+    const row = body.insertRow();
+    row.insertCell().textContent = item.name;
+    for (const gate of [result.human,result.ai]) {
+      const cell = row.insertCell();
+      cell.dataset.correct = gate === item.gate;
+      cell.textContent = gate == null ? "Unsure" : String(gate);
+    }
+    row.insertCell().textContent = item.gate;
+  }
+  $("#totals").textContent = `Correct gates out of ${picks.size} · You ${human} · AI ${ai}`;
+  player.pause();
+  $("#report").showModal();
+}
+$("#restart").onclick = () => {
+  $("#report").close();
+  picks.clear();
+  updateProgress();
+  selectRound(deck[0]);
+};
+$("#score").onclick = recap;
+$("#next").onclick = () => {
+  if (ownClip) return reset();
+  if (picks.size === deck.length) return recap();
+  const i = deck.indexOf(current);
+  selectRound([...deck.slice(i+1),...deck.slice(0,i)].find(item => !picks.has(item.code)));
+};
+
 function showResult(result, fresh) {
-  const own = samples !== sample;
+  if (!ownClip) {
+    picks.set(current.code, { human:choice === "?" ? null : Number(choice), ai:result.gate });
+  }
+  updateProgress();
   $("#challenge").hidden = true;
   $("#outcome").hidden = false;
-  $("#source").textContent = own ? "Your recording" : "Auto pickup";
-  $("#caption").textContent = (own ? "Your voice" : "Synthetic voice") + (fresh ? " · Live Sarvam result" : " · Saved Sarvam result");
+  $("#source").textContent = ownClip ? "Your recording" : "Auto pickup";
+  const source = ownClip ? "Your voice" : current.speaker ? "Bulbul voice" : "Synthetic voice";
+  $("#caption").textContent = source + (fresh ? " · Live Sarvam result" : " · Saved Sarvam result");
   const correct = result.gate === expected;
   const unclear = result.gate == null;
   $("#question").textContent = unclear ? "AI couldn’t pick a gate" :
     correct ? "AI found the right gate" : "AI picked the wrong gate";
   const scores = $(".scores");
   scores.replaceChildren();
-  for (const [label, gate] of [[own?"You said":"Your pick",choice],["AI pick",result.gate],["Pickup",expected]]) {
+  const labels = ownClip ? [["Your target",expected],["AI pick",result.gate]] :
+    [["Your pick",choice],["AI pick",result.gate],["Pickup",expected]];
+  scores.style.gridTemplateColumns = `repeat(${labels.length},1fr)`;
+  for (const [label,gate] of labels) {
     const cell = document.createElement("div");
     const title = document.createElement("small");
     title.textContent = label;
@@ -99,13 +219,20 @@ function showResult(result, fresh) {
   }
   $("#impact").textContent = unclear ? "Ask the passenger to confirm before sending the auto." :
     !correct ? `The auto would go to Gate ${result.gate}. The passenger is at Gate ${expected}.` :
-    !fresh ? "Saaras wrote “मटाना” for “मत आना” (don’t come). The auto still gets to Gate 4." :
-    `The driver and passenger would meet at Gate ${expected}.`;
+    !fresh && current.code === "hi-IN" ? "Saaras wrote “मटाना” for “मत आना” (don’t come). The auto still gets to Gate 4." :
+    ownClip ? `The driver and passenger would meet at Gate ${expected}.` : current.meaning;
   $("#details").open = false;
+  $("#reference").hidden = ownClip;
+  $("#script").textContent = current.script;
+  $("#script").lang = current.code;
+  $("#meaning").textContent = current.meaning;
+  $("#meaning").hidden = $("#impact").textContent === current.meaning;
   $("#transcript").textContent = result.transcript || "(No words detected)";
+  $("#transcript").lang = result.language;
   $("#credit").textContent = [result.stt, result.mode, result.llm].join(" · ");
   $("#run").hidden = !live;
   $("#run").textContent = fresh ? "Run again ↗" : "Run live ↗";
+  $("#reset").hidden = ownClip;
   $("#question").scrollIntoView({block:"nearest"});
 }
 
@@ -122,7 +249,7 @@ function clearPreview() {
   preview.hidden = $("#send").hidden = true;
 }
 function micLock(lock) {
-  record.disabled = $("#target").disabled = $("#studio .close").disabled = lock;
+  record.disabled = $("#spoken").disabled = $("#target").disabled = $("#studio .close").disabled = lock;
 }
 studio.oncancel = event => { if (busy) event.preventDefault() };
 studio.onclose = () => {
@@ -137,6 +264,7 @@ $("#recordOpen").onclick = () => {
   micLock(false);
   record.disabled = !live;
   record.textContent = "Start recording";
+  $("#spoken").value = language.value;
   studio.showModal();
 };
 record.onclick = async () => {
@@ -169,26 +297,27 @@ record.onclick = async () => {
   } finally {
     busy = false;
     micLock(false);
-    $("#target").disabled = !!stopMic;
+    $("#spoken").disabled = $("#target").disabled = !!stopMic || !!pending;
     if (!stopMic) record.textContent = pending ? "Record again" : "Start recording";
   }
 };
 
 async function analyze(own) {
   if (busy) return;
-  busy = true;
+  lockRound(true);
   player.pause();
   preview.pause();
   const clip = own ? pending : samples;
   const status = $(own ? "#msg" : "#error");
   status.textContent = "Listening with Saaras and Sarvam 105B…";
   micLock(true);
-  for (const id of ["#run","#send","#reset","#recordOpen"]) $(id).disabled = true;
   try {
-    const result = await listen(clip);
+    const code = own ? $("#spoken").value : language.value;
+    const result = await listen(clip, undefined, code);
     if (own) {
       expected = +$("#target").value;
-      choice = expected;
+      ownClip = true;
+      language.value = savedRecordingLanguage = code;
       setClip(clip);
       studio.close();
     }
@@ -198,8 +327,8 @@ async function analyze(own) {
     status.textContent = error.message;
   } finally {
     micLock(false);
-    for (const id of ["#run","#send","#reset","#recordOpen"]) $(id).disabled = false;
-    busy = false;
+    if (own && pending) $("#spoken").disabled = $("#target").disabled = true;
+    lockRound(false);
   }
 }
 $("#run").onclick = () => analyze(false);

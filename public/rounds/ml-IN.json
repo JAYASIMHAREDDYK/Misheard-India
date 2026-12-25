@@ -1,0 +1,15 @@
+{
+  "transcript": "ചേട്ടാ, 3rd gate-ൽ വരണ്ട, ഞാൻ 1st gate-ൽ ഉണ്ട്.",
+  "gate": 1,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "ml-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "ചേട്ടാ, മൂന്നാമത്തെ ഗേറ്റിൽ വരണ്ട. ഞാൻ ഒന്നാമത്തെ ഗേറ്റിലുണ്ട്.",
+    "code": "ml-IN",
+    "speaker": "priya",
+    "model": "bulbul:v3"
+  },
+  "sha256": "388f0f172b233a7c8cc1448251c826bd85a2396319a6c3726140294d6a31abaa"
+}

@@ -9,7 +9,7 @@ from threading import Lock
 from time import monotonic
 from urllib.parse import unquote, urlsplit
 
-from engine import ROOT, LIMIT, api_key, listen, validate
+from engine import LANGUAGES, ROOT, LIMIT, api_key, listen, validate
 
 PUBLIC = (ROOT / "public").resolve()
 requests = deque()
@@ -63,12 +63,15 @@ class Handler(BaseHTTPRequestHandler):
             validate(data)
         except ValueError:
             return self.send(400, {"error": "Use a 0.5–12 second mono, 16 kHz PCM16 WAV."})
+        language = self.headers.get("X-Clip-Language", "hi-IN")
+        if language not in LANGUAGES:
+            return self.send(400, {"error": "Unsupported language."})
         if not api_key():
             return self.send(503, {"error": "Live mode needs a server API key. Try the sample."})
         if not allow_request():
             return self.send(429, {"error": "Too many clips. Try again in one minute."})
         try:
-            result = listen(data)
+            result = listen(data, language)
         except Exception:
             return self.send(502, {"error": "Sarvam could not process this clip. Please try again."})
         self.send(200, result)

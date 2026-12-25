@@ -31,7 +31,7 @@
         <div class="location label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg> New Delhi</div>
       </div>
       <div class="panel">
-        <div class="row meta label"><span id="source">Auto pickup</span><span id="language">Hinglish</span></div>
+        <div class="row meta label"><span id="source">Auto pickup</span><select aria-label="Challenge language" id="language" disabled></select></div>
         <h2 id="question">Which gate would you go to?</h2>
         <div class="player">
           <button id="play" aria-label="Play passenger audio" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="shape" d="M6 3L21 12L6 21Z"/></svg></button>
@@ -47,19 +47,37 @@
           <div class="scores"></div>
           <p id="impact" role="status"></p>
           <details id="details"><summary>See what Sarvam heard</summary>
-            <p lang="hi" id="transcript"></p>
+            <div id="reference">
+              <small>Passenger script</small><p id="script"></p>
+              <p id="meaning"></p>
+            </div>
+            <small>Saaras transcript</small><p id="transcript"></p>
             <small id="credit"></small>
           </details>
           <div class="row actions">
-            <button class="text" id="reset">Start over</button>
-            <button class="dark" id="run">Run live ↗</button>
+            <button class="text" id="reset">Retry</button>
+            <button class="text" id="run">Run live ↗</button>
+            <button class="dark" id="next">Next clip →</button>
           </div>
         </div>
         <p role="alert" id="error"></p>
       </div>
     </section>
-    <div class="row note"><span id="caption">Synthetic voice · Saved Sarvam result</span><span>Powered by <b>Saaras + Sarvam 105B</b></span></div>
+    <div class="progress">
+      <div id="track" role="group" aria-label="Pick a language"></div>
+      <button id="score" class="text" disabled>0 / 10 played</button>
+    </div>
+    <div class="row note"><span id="caption">Synthetic voice · Saved Sarvam result</span><span><b>Saaras · Sarvam 105B · Bulbul</b></span></div>
   </main>
+  <dialog id="report" aria-labelledby="reportTitle">
+    <button class="close" aria-label="Close">×</button>
+    <div class="label accent">Session recap</div>
+    <h2 id="reportTitle">Your pickups</h2>
+    <p id="totals"></p>
+    <table><thead><tr><th>Clip</th><th>You</th><th>AI</th><th>Gate</th></tr></thead><tbody></tbody></table>
+    <p><small>Latest picks for each synthetic clip. Personal recordings are excluded. These examples don’t measure overall language accuracy.</small></p>
+    <button class="dark wide" id="restart">Play again</button>
+  </dialog>
   <dialog id="guide" aria-labelledby="how">
     <button class="close" aria-label="Close">×</button>
     <div class="label accent">The listening challenge</div>
@@ -69,13 +87,14 @@
       <li><b>AI listens.</b> Saaras converts speech to text. Sarvam 105B reads that text to choose a gate without seeing the correct answer.</li>
       <li><b>Compare the destination.</b> Even if a word changes, the driver might still get to the right gate. Check the transcript to see why.</li>
     </ol>
-    <p>The sample replays a saved model response. Run live sends the clip to Sarvam again. One clip tells us about this pickup only.</p>
+    <p>Each language has one synthetic clip with a saved model response. Run live sends the clip to Sarvam again. Switch languages in any order. The recap keeps your latest picks until you reload.</p>
   </dialog>
   <dialog id="studio" aria-labelledby="recTitle">
     <button class="close" aria-label="Close">×</button>
     <div class="label accent">Your own pickup</div>
     <h2 id="recTitle">Try your voice</h2>
-    <p>Choose your pickup gate. Give directions in Hindi or Hinglish. Mention both gates and tell the driver which one to avoid.</p>
+    <p>Choose a language and your pickup gate. Mention Gate 2 and Gate 4, and tell the driver which one to avoid.</p>
+    <label for="spoken">Language</label><select id="spoken"></select><br>
     <label for="target">Actual pickup</label>
     <select id="target"><option value="2">Gate 2</option><option value="4">Gate 4</option></select>
     <button class="wide dark" id="record">Start recording</button>

@@ -1,0 +1,15 @@
+{
+  "transcript": "ભાઈ, 6 નંબરના gate પર આવજો, 9 નંબરના gate પર નહીં.",
+  "gate": 6,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "gu-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "ભાઈ, છ નંબરના ગેટ પર આવજો. નવ નંબરના ગેટ પર નહીં.",
+    "code": "gu-IN",
+    "speaker": "pooja_gu_conversational",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "35409ce813ce8e8ce45603073772b46822365d4518210951b16a6f5fcbaa90f2"
+}

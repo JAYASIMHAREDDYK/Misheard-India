@@ -1,0 +1,15 @@
+{
+  "transcript": "అన్నా, నేను 2వ gate దగ్గర ఉన్నాను. 4వ gate దగ్గరికి రావద్దు.",
+  "gate": 2,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "te-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "అన్నా, నేను రెండో గేటు దగ్గర ఉన్నాను. నాలుగో గేటు దగ్గరికి రావద్దు.",
+    "code": "te-IN",
+    "speaker": "kavitha_te_conversation",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "09033731cf7bb0f9349036b0b91c8a123a82d63e7d46ffda30e655c69a51ff29"
+}

@@ -1,0 +1,15 @@
+{
+  "transcript": "দাদা, আগে 1 নম্বর gate-এ ছিলাম, এখন 7 নম্বর gate-এ আছি।",
+  "gate": 7,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "bn-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "দাদা, আগে এক নম্বর গেটে ছিলাম। এখন সাত নম্বর গেটে আছি।",
+    "code": "bn-IN",
+    "speaker": "arnab_bn_conversation",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "2ee030ff100f835bb62d104e718030351042706d2fcc9ce283322e0a89ecef2d"
+}

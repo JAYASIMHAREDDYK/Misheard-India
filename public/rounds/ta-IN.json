@@ -1,0 +1,15 @@
+{
+  "transcript": "அண்ணா, 3-வது gate மூடி இருக்கு. 5-வது gate-க்கு வாங்க.",
+  "gate": 5,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "ta-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "அண்ணா, மூணாவது கேட் மூடியிருக்கு. அஞ்சாவது கேட்டுக்கு வாங்க.",
+    "code": "ta-IN",
+    "speaker": "vijay_ta_narration",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "b251883a07b53fc596f130e006a8cab6b4a9945d0b559ae24652ea198ca57324"
+}

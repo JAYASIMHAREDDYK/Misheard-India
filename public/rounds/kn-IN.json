@@ -1,0 +1,15 @@
+{
+  "transcript": "ಅಣ್ಣ, 8ನೇ gate ಹತ್ತಿರ ಬನ್ನಿ. 5ನೇ gate ಮುಚ್ಚಿದೆ.",
+  "gate": 8,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "kn-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "ಅಣ್ಣಾ, ಎಂಟನೇ ಗೇಟ್ ಹತ್ತಿರ ಬನ್ನಿ. ಐದನೇ ಗೇಟ್ ಮುಚ್ಚಿದೆ.",
+    "code": "kn-IN",
+    "speaker": "chetan_kn_conversation",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "8717f37bef62d5be6ca9e286d771a9a800ee6ca69374975cafd6039bd976d4d2"
+}

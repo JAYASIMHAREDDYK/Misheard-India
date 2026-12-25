@@ -1,0 +1,15 @@
+{
+  "transcript": "ਵੀਰੇ ਮੈਂ 4 number gate 'ਤੇ ਖੜ੍ਹਾ ਹਾਂ, 6 number gate 'ਤੇ ਨਾ ਆਇਓ।",
+  "gate": 4,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "pa-IN",
+  "mode": "codemix",
+  "source": {
+    "script": "ਵੀਰੇ, ਮੈਂ ਚਾਰ ਨੰਬਰ ਗੇਟ ਤੇ ਖੜ੍ਹਾ ਹਾਂ। ਛੇ ਨੰਬਰ ਗੇਟ ਤੇ ਨਾ ਆਇਓ।",
+    "code": "pa-IN",
+    "speaker": "anand_pa_conversation",
+    "model": "bulbul:v4-flash"
+  },
+  "sha256": "1dae87d87705a674415de6b49948c1e830c342269d14e7fd33f336765bad9340"
+}
