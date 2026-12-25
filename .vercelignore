@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv
+.studio
+.git
+__pycache__
+**/__pycache__
+*.pyc
+tests
+checkpoints
+*.md
+yaad-sketch.png
+chat.py
+build_rounds.py
+build_reviews.py

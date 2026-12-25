@@ -1,5 +1,7 @@
 # Misheard India
 
+[Play the live challenge on Vercel](https://misheard-india.vercel.app)
+
 Could a transcription error send your auto to the wrong gate? Listen to a pickup message in one of ten Indian languages, pick a gate and compare your decision with Sarvam 105B and Gemma 4. Inspect the transcript to see whether a wording change affected the pickup.
 
 ## Run locally
@@ -43,4 +45,8 @@ Run `.venv/bin/python -m unittest discover -s tests` for offline tests. To creat
 - Jay works on `main` for the challenge, shared browser audio and backend.
 - Lahari works on `lahari/noise-lab` for controlled noise experiments and JSON evidence export. See [the assignment and prompt](LAHARI.md).
 
-This is a local development server. Keep it on loopback. A public deployment needs a production server and API usage controls.
+## Deployment
+
+The production app serves `public/` and runs `api/status.py` and `api/listen.py` as Python functions on Vercel. Keep the local development server on loopback. Store `SARVAM_API_KEY` only in the Vercel production environment as a sensitive secret. Local credentials and private source recordings are excluded via `.vercelignore`.
+
+Run `vercel deploy --prod` from the linked checkout to publish updates. Smoke-test a saved clip and a live rerun without signing in. The server limits analysis to 12 clips per minute per warm instance. This is not an account-wide spending cap. Public live requests consume the configured Sarvam credits.

@@ -8,3 +8,5 @@ __pycache__/
 .DS_Store
 yaad-sketch.png
 checkpoint-1.md
+
+.vercel/
