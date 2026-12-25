@@ -19,7 +19,7 @@ python3 -m venv .venv
 
 For an existing checkout with a local branch, run `git fetch origin`, `git switch lahari/noise-lab`, then `git merge origin/main` from a clean working tree. On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
-Create a local `.env` containing `SARVAM_API_KEY=` and enter your own key after the equals sign. Keep it out of Git, chat, screenshots and browser code. Run `.venv/bin/python server.py`. Open http://127.0.0.1:8080/lab/ after creating the page. The server will detect `public/lab/index.html` and the main page will show your link on refresh.
+Create a local `.env` containing `SARVAM_API_KEY=` and enter your own key after the equals sign. Keep it out of Git, chat, screenshots and browser code. Run `.venv/bin/python server.py`. Open http://127.0.0.1:8079/lab/ after creating the page. The server will detect `public/lab/index.html` and the main page will show your link on refresh.
 
 ## Paste this prompt into your coding assistant
 
