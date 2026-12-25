@@ -1,0 +1,8 @@
+{
+  "transcript": "भया, gate number 2 पे मटाना, मैं gate number 4 पे हूँ।",
+  "gate": 4,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "hi-IN",
+  "mode": "codemix"
+}

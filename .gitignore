@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+.studio/
+__pycache__/
+*.pyc
+.DS_Store
+yaad-sketch.png
+checkpoint-1.md
