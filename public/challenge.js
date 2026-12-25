@@ -1,3 +1,4 @@
+import { displayReview, setupExample } from "./review.js";
 import { RATE, loadClip, listen, wav, startRecording } from "./audio.js";
 
 const $ = selector => document.querySelector(selector);
@@ -16,6 +17,7 @@ if (!deck.length) throw Error("No language clips available");
 $("#lab").hidden = !lab;
 
 const player = new Audio();
+setupExample(player);
 let samples, expected, choice, frame, busy = false;
 const wave = $("#wave");
 function draw() {
@@ -156,7 +158,7 @@ choices.forEach(button => button.onclick = () => {
 $("#compare").onclick = () => showResult(saved, false);
 
 function recap() {
-  let human = 0, ai = 0;
+  let human = 0, ai = 0, second = 0, checked = 0, ask = 0;
   const body = $("#report tbody");
   body.replaceChildren();
   for (const item of deck) {
@@ -164,16 +166,25 @@ function recap() {
     const result = picks.get(item.code);
     human += Number(result.human === item.gate);
     ai += Number(result.ai === item.gate);
+    const r = result.review;
+    const available = r && !r.unavailable.includes(r.reader);
+    if (available) {
+      checked++;
+      second += Number(r.gate === item.gate);
+    }
+    if (r?.action === "confirm") ask++;
     const row = body.insertRow();
     row.insertCell().textContent = item.name;
-    for (const gate of [result.human,result.ai]) {
+    for (const gate of [result.human,result.ai,available ? r.gate : "—"]) {
       const cell = row.insertCell();
       cell.dataset.correct = gate === item.gate;
       cell.textContent = gate == null ? "Unsure" : String(gate);
     }
     row.insertCell().textContent = item.gate;
   }
-  $("#totals").textContent = `Correct gates out of ${picks.size} · You ${human} · AI ${ai}`;
+  $("#totals").textContent = `Correct gates out of ${picks.size} · You ${human} · 105B ${ai}`;
+  const score = checked ? `Gemma 4 got ${second} of ${checked} clips right.` : "Gemma 4 was unavailable.";
+  $("#reviewStats").textContent = `${score} The app suggested asking again on ${ask} of ${picks.size} clips.`;
   player.pause();
   $("#report").showModal();
 }
@@ -193,7 +204,7 @@ $("#next").onclick = () => {
 
 function showResult(result, fresh) {
   if (!ownClip) {
-    picks.set(current.code, { human:choice === "?" ? null : Number(choice), ai:result.gate });
+    picks.set(current.code, { human:choice === "?" ? null : Number(choice), ai:result.gate, review:result.review });
   }
   updateProgress();
   $("#challenge").hidden = true;
@@ -203,12 +214,12 @@ function showResult(result, fresh) {
   $("#caption").textContent = source + (fresh ? " · Live Sarvam result" : " · Saved Sarvam result");
   const correct = result.gate === expected;
   const unclear = result.gate == null;
-  $("#question").textContent = unclear ? "AI couldn’t pick a gate" :
-    correct ? "AI found the right gate" : "AI picked the wrong gate";
+  $("#question").textContent = unclear ? "105B couldn’t pick a gate" :
+    correct ? "105B found the right gate" : "105B picked the wrong gate";
   const scores = $(".scores");
   scores.replaceChildren();
-  const labels = ownClip ? [["Your target",expected],["AI pick",result.gate]] :
-    [["Your pick",choice],["AI pick",result.gate],["Pickup",expected]];
+  const labels = ownClip ? [["Your target",expected],["105B",result.gate]] :
+    [["Your pick",choice],["105B",result.gate],["Pickup",expected]];
   scores.style.gridTemplateColumns = `repeat(${labels.length},1fr)`;
   for (const [label,gate] of labels) {
     const cell = document.createElement("div");
@@ -218,9 +229,10 @@ function showResult(result, fresh) {
     scores.append(cell);
   }
   $("#impact").textContent = unclear ? "Ask the passenger to confirm before sending the auto." :
-    !correct ? `The auto would go to Gate ${result.gate}. The passenger is at Gate ${expected}.` :
+    !correct ? `105B chose Gate ${result.gate}. The passenger is at Gate ${expected}.` :
     !fresh && current.code === "hi-IN" ? "Saaras wrote “मटाना” for “मत आना” (don’t come). The auto still gets to Gate 4." :
     ownClip ? `The driver and passenger would meet at Gate ${expected}.` : current.meaning;
+  displayReview(result);
   $("#details").open = false;
   $("#reference").hidden = ownClip;
   $("#script").textContent = current.script;
@@ -309,11 +321,11 @@ async function analyze(own) {
   preview.pause();
   const clip = own ? pending : samples;
   const status = $(own ? "#msg" : "#error");
-  status.textContent = "Listening with Saaras and Sarvam 105B…";
+  status.textContent = "Transcribing and checking the pickup with 105B, Gemma and Prism…";
   micLock(true);
   try {
     const code = own ? $("#spoken").value : language.value;
-    const result = await listen(clip, undefined, code);
+    const result = await listen(clip, undefined, code, {review:true});
     if (own) {
       expected = +$("#target").value;
       ownClip = true;

@@ -1,0 +1,34 @@
+{
+  "transcript": "भया, gate number 2 पे मटाना।",
+  "gate": 2,
+  "stt": "saaras:v4",
+  "llm": "sarvam-105b-conversations",
+  "language": "hi-IN",
+  "mode": "codemix",
+  "review": {
+    "reader": "gemma4",
+    "gate": 2,
+    "judge": "sarvam-prism",
+    "clarity": 0.9630734920501709,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  },
+  "control": {
+    "transcript": "भया, gate number 2 पे मत आना।",
+    "gate": null,
+    "llm": "sarvam-105b-conversations",
+    "language": "hi-IN",
+    "review": {
+      "reader": "gemma4",
+      "gate": null,
+      "judge": "sarvam-prism",
+      "clarity": 0.6723552346229553,
+      "threshold": 0.8,
+      "unavailable": [],
+      "reason": "missing",
+      "action": "confirm"
+    }
+  }
+}

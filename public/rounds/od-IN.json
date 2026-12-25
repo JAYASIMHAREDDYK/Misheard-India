@@ -11,5 +11,15 @@
     "speaker": "shubh",
     "model": "bulbul:v3"
   },
-  "sha256": "1ca94b349b20ce437ebd983f63acabfc0fa42a2d1e05ad271c3d89537aa134bb"
+  "sha256": "1ca94b349b20ce437ebd983f63acabfc0fa42a2d1e05ad271c3d89537aa134bb",
+  "review": {
+    "reader": "gemma4",
+    "gate": 9,
+    "judge": "sarvam-prism",
+    "clarity": 0.966797411441803,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

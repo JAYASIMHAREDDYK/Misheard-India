@@ -11,5 +11,15 @@
     "speaker": "chetan_kn_conversation",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "8717f37bef62d5be6ca9e286d771a9a800ee6ca69374975cafd6039bd976d4d2"
+  "sha256": "8717f37bef62d5be6ca9e286d771a9a800ee6ca69374975cafd6039bd976d4d2",
+  "review": {
+    "reader": "gemma4",
+    "gate": 8,
+    "judge": "sarvam-prism",
+    "clarity": 0.9716607928276062,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

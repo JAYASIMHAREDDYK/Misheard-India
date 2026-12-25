@@ -4,5 +4,15 @@
   "stt": "saaras:v4",
   "llm": "sarvam-105b-conversations",
   "language": "hi-IN",
-  "mode": "codemix"
+  "mode": "codemix",
+  "review": {
+    "reader": "gemma4",
+    "gate": 4,
+    "judge": "sarvam-prism",
+    "clarity": 0.9115574955940247,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

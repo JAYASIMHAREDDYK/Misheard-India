@@ -7,6 +7,8 @@ import wave
 
 from sarvamai import SarvamAI
 
+from review import review
+
 ROOT = Path(__file__).resolve().parent
 STT = "saaras:v4"
 LLM = "sarvam-105b-conversations"
@@ -47,15 +49,19 @@ DECK = json.loads((ROOT / "public/rounds/deck.json").read_text(encoding="utf-8")
 LANGUAGES = {entry["code"]: entry["name"] for entry in DECK}
 
 
-def listen(data, language="hi-IN"):
-    name = LANGUAGES[language]
+def listen(data, language="hi-IN", *, with_review=False):
     validate(data)
     client = SarvamAI(api_subscription_key=api_key())
     result = client.speech_to_text.transcribe(
         file=("pickup.wav", data, "audio/wav"), model=STT, mode="codemix",
         language_code=language, request_options=OPTIONS,
     )
-    transcript = result.transcript.strip()
+    outcome = interpret(client, result.transcript.strip(), language, with_review=with_review)
+    return {**outcome, "stt": STT, "mode": "codemix"}
+
+
+def interpret(client, transcript, language, *, with_review):
+    name = LANGUAGES[language]
     gate = None
     if transcript:
         reply = client.chat.completions(
@@ -73,5 +79,7 @@ def listen(data, language="hi-IN"):
             max_tokens=90, request_options=OPTIONS,
         )
         gate = gate_from_reply(reply.choices[0].message.content)
-    return {"transcript": transcript, "gate": gate, "stt": STT, "llm": LLM,
-            "language": language, "mode": "codemix"}
+    outcome = {"transcript": transcript, "gate": gate, "llm": LLM, "language": language}
+    if with_review:
+        outcome["review"] = review(client, transcript, gate)
+    return outcome

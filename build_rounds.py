@@ -30,7 +30,7 @@ def build(item, client):
     )
     clip = b64decode(response.audios[0])
     validate(clip)
-    result = listen(clip, code)
+    result = listen(clip, code, with_review=True)
     result.update(source=source, sha256=hashlib.sha256(clip).hexdigest())
     path.write_bytes(clip)
     metadata.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

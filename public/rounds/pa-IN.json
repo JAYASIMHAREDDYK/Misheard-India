@@ -11,5 +11,15 @@
     "speaker": "anand_pa_conversation",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "1dae87d87705a674415de6b49948c1e830c342269d14e7fd33f336765bad9340"
+  "sha256": "1dae87d87705a674415de6b49948c1e830c342269d14e7fd33f336765bad9340",
+  "review": {
+    "reader": "gemma4",
+    "gate": 4,
+    "judge": "sarvam-prism",
+    "clarity": 0.9675341248512268,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

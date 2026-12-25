@@ -11,5 +11,15 @@
     "speaker": "arnab_bn_conversation",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "2ee030ff100f835bb62d104e718030351042706d2fcc9ce283322e0a89ecef2d"
+  "sha256": "2ee030ff100f835bb62d104e718030351042706d2fcc9ce283322e0a89ecef2d",
+  "review": {
+    "reader": "gemma4",
+    "gate": 7,
+    "judge": "sarvam-prism",
+    "clarity": 0.9699650406837463,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

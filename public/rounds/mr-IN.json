@@ -11,5 +11,15 @@
     "speaker": "ishita_mr_conversational",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "44b1a278d63cc88e0850a1f5ebc1856e266cbab2d9adebc7a900a1c49054b267"
+  "sha256": "44b1a278d63cc88e0850a1f5ebc1856e266cbab2d9adebc7a900a1c49054b267",
+  "review": {
+    "reader": "gemma4",
+    "gate": 3,
+    "judge": "sarvam-prism",
+    "clarity": 0.9698318243026733,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

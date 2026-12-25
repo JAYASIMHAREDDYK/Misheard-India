@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
         if not allow_request():
             return self.send(429, {"error": "Too many clips. Try again in one minute."})
         try:
-            result = listen(data, language)
+            result = listen(data, language, with_review=self.headers.get("X-Pickup-Review") == "1")
         except Exception:
             return self.send(502, {"error": "Sarvam could not process this clip. Please try again."})
         self.send(200, result)

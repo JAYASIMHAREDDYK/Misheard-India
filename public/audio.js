@@ -21,8 +21,10 @@ export function wav(samples) {
   return new Blob([data], {type:"audio/wav"});
 }
 
-export async function listen(samples, signal, language="hi-IN") {
-  const res = await fetch("/api/listen", {method:"POST",headers:{"X-Clip-Language":language},body:wav(samples),signal});
+export async function listen(samples, signal, language="hi-IN", {review=false}={}) {
+  const headers = {"X-Clip-Language":language};
+  if (review) headers["X-Pickup-Review"] = "1";
+  const res = await fetch("/api/listen", {method:"POST",headers,body:wav(samples),signal});
   const result = await res.json();
   if (!res.ok) throw Error(result.error || "Check the server connection.");
   return result;

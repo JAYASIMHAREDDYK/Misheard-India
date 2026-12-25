@@ -11,5 +11,15 @@
     "speaker": "pooja_gu_conversational",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "35409ce813ce8e8ce45603073772b46822365d4518210951b16a6f5fcbaa90f2"
+  "sha256": "35409ce813ce8e8ce45603073772b46822365d4518210951b16a6f5fcbaa90f2",
+  "review": {
+    "reader": "gemma4",
+    "gate": 6,
+    "judge": "sarvam-prism",
+    "clarity": 0.962552011013031,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }

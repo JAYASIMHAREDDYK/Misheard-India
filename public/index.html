@@ -46,6 +46,11 @@
         <div id="outcome" hidden>
           <div class="scores"></div>
           <p id="impact" role="status"></p>
+          <section class="verdict" id="verdict" aria-live="polite">
+            <div class="row"><strong id="action"></strong><span id="clarity"></span></div>
+            <p id="reason"></p>
+            <button class="text" id="example">Hear how both readers missed a “don’t” →</button>
+          </section>
           <details id="details"><summary>See what Sarvam heard</summary>
             <div id="reference">
               <small>Passenger script</small><p id="script"></p>
@@ -53,6 +58,7 @@
             </div>
             <small>Saaras transcript</small><p id="transcript"></p>
             <small id="credit"></small>
+            <p id="explanation"></p>
           </details>
           <div class="row actions">
             <button class="text" id="reset">Retry</button>
@@ -67,16 +73,27 @@
       <div id="track" role="group" aria-label="Pick a language"></div>
       <button id="score" class="text" disabled>0 / 10 played</button>
     </div>
-    <div class="row note"><span id="caption">Synthetic voice · Saved Sarvam result</span><span><b>Saaras · Sarvam 105B · Bulbul</b></span></div>
+    <div class="row note"><span id="caption">Synthetic voice · Saved Sarvam result</span><span><b>Saaras · Sarvam 105B · Bulbul · Token Factory · Prism</b></span></div>
   </main>
   <dialog id="report" aria-labelledby="reportTitle">
     <button class="close" aria-label="Close">×</button>
     <div class="label accent">Session recap</div>
     <h2 id="reportTitle">Your pickups</h2>
     <p id="totals"></p>
-    <table><thead><tr><th>Clip</th><th>You</th><th>AI</th><th>Gate</th></tr></thead><tbody></tbody></table>
+    <table><thead><tr><th>Clip</th><th>You</th><th>105B</th><th>Gemma</th><th>Gate</th></tr></thead><tbody></tbody></table>
+    <p id="reviewStats"></p>
     <p><small>Latest picks for each synthetic clip. Personal recordings are excluded. These examples don’t measure overall language accuracy.</small></p>
     <button class="dark wide" id="restart">Play again</button>
+  </dialog>
+  <dialog id="case" aria-labelledby="caseTitle">
+    <button class="close" aria-label="Close">×</button>
+    <div class="label accent">Hindi · Saved experiment</div>
+    <h2 id="caseTitle">What if the call drops?</h2>
+    <p>The passenger says “Don’t come to Gate 2.” The call ends before she names Gate 4. Listen for <b lang="hi">मत आना</b>.</p>
+    <audio id="shortClip" controls preload="metadata" src="/cutoff.wav"></audio>
+    <div id="comparison" role="status"></div>
+    <p class="lesson">Both readers see the same words. Prism scores how clear those words seem. None of them hears the original audio.</p>
+    <button class="dark wide" id="caseDone">Back to my result</button>
   </dialog>
   <dialog id="guide" aria-labelledby="how">
     <button class="close" aria-label="Close">×</button>
@@ -84,8 +101,8 @@
     <h2 id="how">How it works</h2>
     <ol>
       <li><b>You listen.</b> Choose the pickup gate without seeing a transcript. If you can't tell, choose Unsure.</li>
-      <li><b>AI listens.</b> Saaras converts speech to text. Sarvam 105B reads that text to choose a gate without seeing the correct answer.</li>
-      <li><b>Compare the destination.</b> Even if a word changes, the driver might still get to the right gate. Check the transcript to see why.</li>
+      <li><b>AI listens.</b> Saaras converts speech to text. Sarvam 105B and Gemma 4 on Token Factory each pick a gate from that text. Neither sees the answer key or the other pick.</li>
+      <li><b>Compare the destination.</b> Even if a word changes, the driver might still get to the right gate. We suggest asking again if the readers disagree, either is unsure, or Sarvam Prism gives the directions less than 80% clarity. That cutoff is our demo rule. Clarity does not measure accuracy.</li>
     </ol>
     <p>Each language has one synthetic clip with a saved model response. Run live sends the clip to Sarvam again. Switch languages in any order. The recap keeps your latest picks until you reload.</p>
   </dialog>
@@ -101,7 +118,7 @@
     <p role="status" id="msg"></p>
     <audio id="preview" controls hidden></audio>
     <button class="wide dark" id="send" hidden>Send to Sarvam</button>
-    <small>Up to 12 seconds. Record only your own voice. The recording stays in your browser until you send it. This app doesn’t save it on the server.</small>
+    <small>Up to 12 seconds. Record only your own voice. After you send it, Saaras transcribes the audio. Sarvam 105B, Gemma 4 and Prism read the transcript. This app doesn’t save it on the server.</small>
   </dialog>
 </body>
 </html>

@@ -118,3 +118,23 @@ td[data-correct=false]{font-weight:bold;color:#ac3712}
   #next{padding:10px 12px}
   #report{padding:22px}
 }
+.verdict,#comparison section{margin:14px 0;padding:14px 16px;border-radius:12px;font-size:14px}
+[data-status="proceed"]{background:#e8f4ed;color:#154d3d}
+[data-status="confirm"]{background:#fff1de;color:#863407}
+.verdict .row{gap:5px;flex-wrap:wrap}
+.verdict p,#comparison p{margin:5px 0}
+#clarity{font-size:13px;font-weight:600}
+#example{display:block;font-size:13px;text-align:left;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+#case{width:min(520px,94vw)}
+#case audio{margin:0}
+#comparison small{white-space:pre-wrap;color:inherit;display:block;font-size:13px}
+#comparison section div{font-weight:bold;margin-top:5px}
+.lesson,#explanation,#reviewStats{font-size:14px;color:var(--quiet)}
+@media(max-width:540px){
+  #case{padding:25px 18px}
+  #report{padding:18px 12px}
+  #report table{font-size:12px}
+  #report td,#report th{padding:7px 2px}
+}
+.note{gap:10px;text-align:center;flex-wrap:wrap}
+@media(max-width:800px){.note{gap:4px}}

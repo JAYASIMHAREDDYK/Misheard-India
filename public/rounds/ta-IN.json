@@ -11,5 +11,15 @@
     "speaker": "vijay_ta_narration",
     "model": "bulbul:v4-flash"
   },
-  "sha256": "b251883a07b53fc596f130e006a8cab6b4a9945d0b559ae24652ea198ca57324"
+  "sha256": "b251883a07b53fc596f130e006a8cab6b4a9945d0b559ae24652ea198ca57324",
+  "review": {
+    "reader": "gemma4",
+    "gate": 5,
+    "judge": "sarvam-prism",
+    "clarity": 0.9660332798957825,
+    "threshold": 0.8,
+    "unavailable": [],
+    "reason": "agreement",
+    "action": "proceed"
+  }
 }
