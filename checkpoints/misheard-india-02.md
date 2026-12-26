@@ -19,16 +19,16 @@ In a Telugu railway example, both readers chose the intended Platform 8. A separ
 
 ## What are we working on next?
 
-Lahari’s Noise Lab has been merged into the repository. It mixes the same pickup recording with simulated street traffic at controlled signal-to-noise ratios, compares outcomes and exports evidence. The `/lab/` page is not live yet as of this update, so the next step is to deploy and verify that merged release. We will also test the complete experience and prepare the final demo.
+Lahari’s [Noise Lab](https://misheard-india.vercel.app/lab/) is merged and live. It mixes the same pickup recording with simulated street traffic at controlled signal-to-noise ratios, compares outcomes and exports evidence. We will test the complete experience and prepare the final demo.
 
 ## Short Discord update
 
 **Checkpoint 2 — Misheard India** 🛺🎙️
 
-Our live build now has nine everyday listening challenges, a ten-language pickup game, free speech testing, Model Arena and Translation Drift. In one Hindi clip, Saaras missed “don’t,” both AI readers picked the rejected gate, and Prism rated the transcript 96.3% clear. That finding shaped the whole product. Lahari’s Noise Lab is merged and is next to deploy.
+Our live build now has nine everyday listening challenges, a ten-language pickup game, free speech testing, Model Arena, Translation Drift and Lahari’s Noise Lab. In one Hindi clip, Saaras missed “don’t,” both AI readers picked the rejected gate, and Prism rated the transcript 96.3% clear. That finding shaped the whole product.
 
 Try the current live build at https://misheard-india.vercel.app and see the work at https://github.com/JAYASIMHAREDDYK/Misheard-India.
 
 ## Submission note
 
-The official Checkpoint 2 form or prompt has not been provided. Adapt the sections above to its exact fields before submitting. Do not claim the Noise Lab is live until `/lab/` opens publicly.
+The official Checkpoint 2 form or prompt has not been provided. Adapt the sections above to its exact fields before submitting.
